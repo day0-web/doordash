@@ -1,65 +1,96 @@
-import Image from "next/image";
+"use client";
+import {useState} from "react";
 
 export default function Home() {
+  const [drawer, setDrawer] = useState(false);
+  function openDrawer() {
+    openDrawer(true)
+  }
+  function closeDrawer(){
+    openDrawer(false)
+  }
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div>
+      {/* nav-bar  */}
+      <nav className="w-full py-4  md:px-20 p-2 flex justify-between items-center gap-20 fixed left-0 top-0 shadow-xl bg-white">
+        <img src="/doordash-logo.svg"  className="w-70 hidden md:block"/>
+
+          {/*mobile screen*/}
+        <div className="lg:hidden border flex items-center gap-2 rounded-full p-2">
+          <img src="/icons8-search-30.png" className="h-7" />
+          <input
+          placeholder=" Enter delivery address"
+          className="placeholder:text-black placeholder:text-lg outline-none font-bold text-black"
+          />
+          <button className="bg-red-600 rounded-full p-2">
+            <img src="/icons8-arrow-right-24 (1).png " className="w-6"/>
+          </button>
+        </div>
+
+
+        <div className=" space-x-4 font-bold flex items-center ">
+          <button className="bg-red-500 text-white p-2 rounded-full hidden md:block">Sign In</button>
+          <button className="bg-white p-2 rounded full hidden md:block">Sign Up</button>
+
+          <button onClick={()=> setDrawer(true)} className="lg:hidden">
+          <img src="/icons8-hamburger-menu-50.png" className="w-6" />
+          </button>
+        </div>
+
+        {/* nav drawer */}
+        {drawer && (
+          <div className="bg-white rounded-tl-xl rounded-bl-xl h-screen fixed top-0 right-0 w-[24w] shadow-2xl font-bold p-12 flex gap-4">
+            <button className="self-end" onClick={()=>setDrawer(false)} >X</button>
+            <ul className="space-y-8">
+              <li>Home</li>
+              <li>About</li>
+              <li>Contact</li>
+              <li>Shop</li>
+            </ul>
+
+          </div>
+        )}
+
+
+        
+
+      </nav>
+      {/* her0  */}
+      <header className="bg-[url('/hero_desktop.png')] bg-cover bg-center h-[90vh] flex justify-center items-center lg:p-2 p-40">
+        <div className="text-white items-center flex flex-col gap-2 text-center">
+          <p className="font-extrabold text-4xl">
+            $0 DELIVERY FEE ON FIRST ORDER
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+          <p className="text-sm font-bold">Other fees apply</p>
+          <span className="bg-white p-4 rounded-full flex items-center gap-4 border-4 my-6" >
+            <img src="/location-pin-enabled-line.svg" className="w-5"/>
+            <input placeholder="Enter delivery address" 
+            className="text-black w-60" 
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <button  className="bg-red-600 rounded-full p-2">
+              <img src='/icons8-arrow-right-24 (1).png'/>
+            </button>
+          </span>
+
+          <button className="bg-white text-black p-4 rounded-full font-semibold hidden lg:flex gap-3 items-center">
+              <img src="/icons8-person-24.png"/>Sign in for saved address
+            </button>
+            
+        <div className="flex items-center w-max gap-2 lg:hidden">
+          <button className="bg-white text-black p-4 rounded-full font-bold gap-2 text-lg flex">
+            <img src="/icons8-person-24.png"/>
+            <p>Login</p>
+          </button>
+          <button className="bg-white text-black p-4 rounded-full font-bold gap-2  text-lg flex"> 
+            <img src="/location-pointer-fill.svg"/>
+            <p>Use current location</p>
+
+          </button>
+
         </div>
-      </main>
+        </div>
+
+      </header>
     </div>
   );
 }
